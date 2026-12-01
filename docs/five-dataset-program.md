@@ -10,35 +10,27 @@ second scorer or relabel existing LongBench results as primary-dataset evidence.
 
 ## Applicability and ownership
 
-The original candidate contracts below remain historical frozen records. On 2026-10-28, the user
-approved preparation of a new SWE V1 / Terminal ARM64 contract using the shared route. It is no
-longer accurate to describe the organization as having no execution backend; actual allocation and
-qualification for this MOD remain pending. See the [approved preparation scope](backend-contract-options.md)
-for the exact differences, selected route and resource handoff. The user's judge-calibration
-requirement remains unchanged. Shared #403's current trace-plan review does not replace task quality
-or authorize new PyramidKV measurements by itself.
+The current independent plugin candidate is [0.4.0rc2.dev0](releases/0.4.0rc2.dev0.md).
+The October MMLU-Pro and source audits below retain their original runtime and dataset identities.
+The accepted preparation route uses a separately named SWE V1 and Terminal ARM64 contract. The
+original SWE V2 and Terminal AMD64 audits remain available for provenance. See the exact contract
+differences and handoff requirements in [shared-backend preparation](backend-contract-options.md).
 
-| Dataset | PyramidKV status | Reason and next step |
+| Dataset | PyramidKV status | Next acceptance |
 | --- | --- | --- |
-| MMLU-Pro | `not-exercised` | All 12,032 frozen test prompts are 898–2,910 tokens with the fixed five-shot Qwen template, below the >4,096-token prefill compression threshold. The 70-task B0/B1 subset checks task-quality compatibility only. Review the named contract; full-test accuracy remains unmeasured. |
-| HLE-Verified | `blocked` | All 2,500 source rows and image modalities are audited. Complete canonical rights review; select full vs Gold and freeze judge/scorer and image-aware execution. Gold includes 93 image tasks out of 668. |
-| SWE-bench-Pro | `blocked` | All 642 V2 tasks map to pinned repository/harness files and digest-verified AMD64 images. Complete task rights review; provide fresh AMD64 sandboxes and freeze agent, tools, budgets and regrader. |
-| FrontierScience | `blocked` | Both input manifests and candidate solver/grader code are available. The prompts do not cross the prefill threshold. Provide a fixed judge and actual semantic calibration before solver generation; keep the two track scores separate. |
-| Terminal-Bench 2.1 | `blocked` | All 89 tasks and image digests are audited; reproducible Harbor 0.24.0 / Terminus-2 candidate jobs and local model transport pass. Provide an AMD64 fresh-sandbox backend and remote model connectivity; validate verifier semantics and complete task rights/canonical contract review. |
+| MMLU-Pro | `not-exercised` | All 12,032 frozen five-shot prompts fall below the >4,096-token compression threshold. The fixed 70-task B0/B1 subset checks compatibility. Full-test accuracy remains unmeasured. |
+| HLE-Verified | `blocked` | Confirm rights and freeze the scope, judge and scorer. A qualified image-aware solver is needed for the image subset. [Judge handoff #33](https://github.com/vLLM-HUST/vllm-ascend-pyramidkv-hust/issues/33) |
+| SWE-bench-Pro | `blocked` | Obtain the ARM64 fresh-sandbox workspace, pinned V1 images and model route. Freeze the task, agent, tool, budget and verifier contract before scored execution. [Resource handoff #32](https://github.com/vLLM-HUST/vllm-ascend-pyramidkv-hust/issues/32) |
+| FrontierScience | `blocked` | Freeze the actual judge and pass semantic calibration before solver generation. Track Olympiad and Research separately. The frozen problem-only prompts do not reach the compression threshold. [Judge handoff #33](https://github.com/vLLM-HUST/vllm-ascend-pyramidkv-hust/issues/33) |
+| Terminal-Bench 2.1 | `blocked` | Obtain the derived ARM64 images on the assigned backend and verify the model route, fresh-sandbox controls and Harbor verifier. [Resource handoff #32](https://github.com/vLLM-HUST/vllm-ascend-pyramidkv-hust/issues/32) |
 
-@Irisuko is the MOD integration owner named by #8. Benchmark #254 maintainers coordinate the canonical
-rights/scorer/runtime contracts; these are coordination roles, not a statement of maintainer approval.
-The original machine-readable matrix remains an immutable historical receipt; the newer linked
-reports below record completed audits and remaining conditions. The local pod check still found no
-Docker/Podman CLI or default Docker socket; this does not describe other shared workspaces.
-The required source files and image metadata were
-independently retrieved and verified here; source availability no longer blocks these audits.
-Harbor 0.24.0 is installed in a separate local ARM64 validation environment; its earlier successful
-local model-transport check is historical, not a current service-health assertion. Under the
-historical candidate, AMD64 execution remains incomplete. The newly selected shared ARM route needs
-its own backend-to-model connectivity and separately named contract qualification above.
+Irisuko owns PyramidKV integration. Profiling and storage coordinate workspace, image and
+resource-window delivery in [benchmark #403](https://github.com/vLLM-HUST/vllm-hust-benchmark/issues/403#issuecomment-6585114437).
+The benchmark evaluation owners coordinate rights, judge access and calibration in
+[benchmark #254](https://github.com/vLLM-HUST/vllm-hust-benchmark/issues/254#issuecomment-6585114926).
+Canonical scored evidence is published in benchmark before website synchronization.
 
-## Evidence boundary
+## October 9 shared-adapter contract
 
 The MMLU-Pro adapter freezes source-row hashes, all test IDs, prompt token IDs/hashes, 70 selected
 cases, runtime/container/model identity, commands and scorer before model outputs. It verifies actual
@@ -64,7 +56,7 @@ No MMLU-Pro request in this contract is compression-eligible. A successful compa
 provides no evidence of PyramidKV optimization on this dataset. Do not pad prompts, silently lower the
 threshold or transfer LongBench's KV-page reduction to these five primary datasets.
 
-## Matched compatibility result
+## October 9 matched compatibility result
 
 The [immutable canonical report](https://github.com/vLLM-HUST/vllm-hust-benchmark/tree/b308da7eb2ecad86a9349d0dcc0f4867c197a73a/reports/pyramidkv-five-dataset-adaptation-20261009) records B0 and B1 at **55/70 correct (78.571429%)**,
 with all 70 output texts and extracted predictions identical. Both arms have zero transport failures,
@@ -81,15 +73,15 @@ verifier that re-scores published outputs and checks SSE correspondence. Its
 [SHA256SUMS](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/b308da7eb2ecad86a9349d0dcc0f4867c197a73a/reports/pyramidkv-five-dataset-adaptation-20261009/SHA256SUMS) SHA-256 is
 `e581f39d0b6f87d39a3833e510074b9539e98c8591b961d70f8d551dd6b1f67b`.
 
-## Reproduction and review
+## Reproducing the October 9 shared-adapter run
 
 Use the canonical report's frozen contract, input manifests, source/image hashes, reproduction
 commands, per-task scores and raw archives. The shared runtime adapter must include the graph cache
 write fix recorded in [shared PR #19](https://github.com/vLLM-HUST/vllm-ascend-kvcompress-hust/pull/19);
 this older host uses the exact backport identified by the contract.
 
-Issue #8 remains open for matrix/contract review and the four blocked datasets. Canonical benchmark
-acceptance precedes website synchronization; no website readiness or performance promotion is claimed.
+Issue #8 tracks the rc2 MMLU-Pro compatibility check independently of the resource and judge
+handoffs. The four blocked datasets require their applicable handoffs before scored execution.
 
 ## FrontierScience input follow-up
 
@@ -110,7 +102,7 @@ any solver generation. Failed solver attempts remain in the denominator, while m
 judge grading leaves the track score unavailable. The code and synthetic tests do not provide an
 actual judge or establish semantic calibration. No real solver/judge scores have been collected.
 
-## HLE, SWE and Terminal-Bench source follow-up
+## HLE, SWE and Terminal-Bench source audits
 
 Merged [benchmark PR #261](https://github.com/vLLM-HUST/vllm-hust-benchmark/pull/261) adds
 [HLE source and modality evidence](https://github.com/vLLM-HUST/vllm-hust-benchmark/tree/d48542eb97ba8c812db508d1421dd8ffc2fd7717/reports/pyramidkv-hle-source-audit-20261009)
@@ -139,7 +131,7 @@ checksums. Their rights, judge, sandbox and execution-contract gates remain open
 leaderboard, website readiness or compression-gain claim is promoted by these follow-ups.
 
 
-## Terminal-Bench candidate execution and local transport
+## Historical Terminal-Bench AMD64 candidate and local transport
 
 [Benchmark PR #263](https://github.com/vLLM-HUST/vllm-hust-benchmark/pull/263) supplies the
 [immutable candidate plan and receipts](https://github.com/vLLM-HUST/vllm-hust-benchmark/tree/c021463b9094ba8423f379d4fce4e71f5e7a7cb0/reports/pyramidkv-terminal-harbor-contract-20261009).
@@ -161,5 +153,5 @@ the input job's B0 filename did not switch it, and the short prompt did not exer
 
 Local client compatibility is now verified. Remote backend connectivity, AMD64 execution-image
 identity, enforced resource limits, fresh-sandbox verifier/reference/failure checks and canonical
-rights/contract review remain open. Neither report supplies a task-resolution score or promotes
-five-dataset optimization readiness.
+rights/contract review were pending under this AMD64 contract. The ARM64 preparation is tracked
+in [benchmark PR #546](https://github.com/vLLM-HUST/vllm-hust-benchmark/pull/546).
