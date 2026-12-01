@@ -29,7 +29,15 @@ allocation, APC suffix recomputation, deferred async frees, commit acknowledgeme
 preemption/abort, mixed and reordered rows, synthetic FULL capture, layer-specific
 write slots, rejected drafts, immutable correction storage and native fallback.
 
-Run `PYRAMIDKV_RUN_NPU_TESTS=1 pytest -q tests/npu` on an available Ascend device.
+In the prepared Ascend environment, use the same slot-mapping ABI as the
+[serving launcher](../scripts/qwen35/serve.sh) for the pinned source pair.
+
+```bash
+VLLM_VERSION=0.25.1 PYRAMIDKV_RUN_NPU_TESTS=1 python -m pytest -q tests/npu
+```
+
+`VLLM_VERSION` selects the Ascend slot-mapping ABI. The installed core for
+this profile is `0.23.0+empty`. Set the selector before test collection.
 The integer metadata oracle compares the local batch implementation with the
 actual Ascend BlockTable kernel, including CPU and NPU sequence-length metadata.
 The selection oracle independently checks the device's GQA/pooling/materialization.

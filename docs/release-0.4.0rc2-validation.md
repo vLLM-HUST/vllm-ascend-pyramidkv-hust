@@ -46,6 +46,7 @@ generic suite, whose scheduler signature checks expect unpatched classes):
 
 ```bash
 # First source the qualified host environment and select the candidate wheel.
+VLLM_VERSION=0.25.1 \
 VLLM_PLUGINS=ascend,ascend_model,ascend_model_loader,ascend_kv_connector,ascend_pyramidkv \
 VLLM_ASCEND_PYRAMIDKV_ENABLED=1 \
 VLLM_ASCEND_PYRAMIDKV_CONFIG=/absolute/evidence/pyramidkv.json \
